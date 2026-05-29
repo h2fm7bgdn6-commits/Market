@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>NEON MARKET LIVE</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;900&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+:root{
+  --bg:#050816;
+  --card:#0c1224;
+  --card2:#111a31;
+  --line:rgba(255,255,255,.08);
+  --text:#f8fafc;
+  --muted:#94a3b8;
+
+  --green:#00ffae;
+  --orange:#ff9d00;
+  --blue:#5ee7ff;
+
+  --shadow:
+    0 10px 40px rgba(0,0,0,.45),
+    0 0 80px rgba(0,255,174,.05);
+}
+
+body{
+  font-family:'Vazirmatn',sans-serif;
+  background:
+    radial-gradient(circle at top right,#13203f 0%,transparent 25%),
+    radial-gradient(circle at bottom left,#0b3b2f 0%,transparent 30%),
+    linear-gradient(135deg,#04060f 0%,#07111f 100%);
+  color:var(--text);
+  min-height:100vh;
+  overflow-x:hidden;
+  padding:40px 20px;
+}
+
+/* Glow Background */
+body::before{
+  content:'';
+  position:fixed;
+  width:700px;
+  height:700px;
+  background:radial-gradient(circle,rgba(0,255,174,.08),transparent 70%);
+  top:-250px;
+  left:-250px;
+  pointer-events:none;
+}
+
+body::after{
+  content:'';
+  position:fixed;
+  width:600px;
+  height:600px;
+  background:radial-gradient(circle,rgba(94,231,255,.07),transparent 70%);
+  bottom:-250px;
+  right:-250px;
+  pointer-events:none;
+}
+
+.wrap{
+  max-width:1200px;
+  margin:auto;
+  position:relative;
+  z-index:2;
+}
+
+/* HEADER */
+
+.header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:40px;
+  flex-wrap:wrap;
+  gap:20px;
+}
+
+.logo-box{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+
+.logo{
+  font-size:42px;
+  font-weight:900;
+  letter-spacing:-2px;
+  background:linear-gradient(90deg,#fff,#5ee7ff,#00ffae);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+.logo-sub{
+  color:var(--muted);
+  font-size:13px;
+  letter-spacing:2px;
+}
+
+.status{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.08);
+  backdrop-filter:blur(10px);
+  padding:14px 18px;
+  border-radius:20px;
+  box-shadow:var(--shadow);
+}
+
+.live-dot{
+  width:12px;
+  height:12px;
+  border-radius:50%;
+  background:var(--green);
+  box-shadow:0 0 20px var(--green);
+  animation:pulse 1.4s infinite;
+}
+
+@keyframes pulse{
+  0%{
+    transform:scale(.9);
+    box-shadow:0 0 0 0 rgba(0,255,174,.7);
+  }
+  70%{
+    transform:scale(1);
+    box-shadow:0 0 0 12px rgba(0,255,174,0);
+  }
+  100%{
+    transform:scale(.9);
+    box-shadow:0 0 0 0 rgba(0,255,174,0);
+  }
+}
+
+/* GRID */
+
+.cards{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+  gap:24px;
+}
+
+/* CARD */
+
+.card{
+  position:relative;
+  overflow:hidden;
+
+  background:
+    linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,.01)),
+    var(--card);
+
+  border:1px solid rgba(255,255,255,.07);
+
+  border-radius:30px;
+  padding:30px;
+
+  backdrop-filter:blur(16px);
+
+  box-shadow:var(--shadow);
+
+  transition:.35s ease;
+}
+
+.card::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:linear-gradient(135deg,transparent,rgba(255,255,255,.03),transparent);
+  opacity:0;
+  transition:.4s;
+}
+
+.card:hover{
+  transform:translateY(-8px) scale(1.01);
+  border-color:rgba(255,255,255,.15);
+}
+
+.card:hover::before{
+  opacity:1;
+}
+
+/* TOP */
+
+.card-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  margin-bottom:30px;
+}
+
+.asset{
+  display:flex;
+  gap:16px;
+  align-items:center;
+}
+
+.icon{
+  width:62px;
+  height:62px;
+  border-radius:22px;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  font-size:28px;
+  font-weight:900;
+
+  position:relative;
+}
+
+.icon::after{
+  content:'';
+  position:absolute;
+  inset:0;
+  border-radius:inherit;
+  background:inherit;
+  filter:blur(18px);
+  opacity:.55;
+  z-index:-1;
+}
+
+.usdt-icon{
+  background:linear-gradient(135deg,#00ffae,#00c896);
+  color:#02120d;
+}
+
+.btc-icon{
+  background:linear-gradient(135deg,#ffb300,#ff7b00);
+  color:#1f1300;
+}
+
+.oil-icon{
+  background:linear-gradient(135deg,#5ee7ff,#3478ff);
+  color:#02111b;
+}
+
+.asset-name{
+  font-size:20px;
+  font-weight:900;
+  margin-bottom:5px;
+}
+
+.asset-source{
+  color:var(--muted);
+  font-size:12px;
+  letter-spacing:.5px;
+}
+
+/* PRICE */
+
+.price-box{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+
+.price{
+  font-size:54px;
+  font-weight:900;
+  letter-spacing:-3px;
+  line-height:1;
+  transition:.25s ease;
+}
+
+.unit{
+  color:var(--muted);
+  font-size:13px;
+  font-weight:700;
+  letter-spacing:1px;
+}
+
+/* LIVE LINE */
+
+.live-bar{
+  margin-top:26px;
+  width:100%;
+  height:6px;
+  border-radius:999px;
+  overflow:hidden;
+  background:rgba(255,255,255,.06);
+}
+
+.live-fill{
+  width:100%;
+  height:100%;
+  border-radius:999px;
+  background:linear-gradient(90deg,var(--green),var(--blue));
+  animation:move 2s linear infinite;
+}
+
+@keyframes move{
+  0%{ transform:translateX(-30%); }
+  100%{ transform:translateX(30%); }
+}
+
+/* FLASH */
+
+.flash-up{
+  color:var(--green)!important;
+  text-shadow:0 0 20px rgba(0,255,174,.6);
+}
+
+.flash-down{
+  color:#ff5d7a!important;
+  text-shadow:0 0 20px rgba(255,93,122,.5);
+}
+
+.error-state{
+  color:#ff5d7a!important;
+  font-size:22px!important;
+  letter-spacing:0!important;
+}
+
+/* MOBILE */
+
+@media(max-width:700px){
+
+  .logo{
+    font-size:30px;
+  }
+
+  .price{
+    font-size:44px;
+  }
+
+  .card{
+    padding:24px;
+  }
+
+}
+</style>
+</head>
+
+<body>
+
+<div class="wrap">
+
+  <div class="header">
+
+    <div class="logo-box">
+      <div class="logo">NEON LIVE MARKET</div>
+      <div class="logo-sub">REAL-TIME CRYPTO & ENERGY TRACKER</div>
+    </div>
+
+    <div class="status">
+      <div class="live-dot"></div>
+      <span id="status-text">LIVE DATA STREAM · 3 SEC</span>
+    </div>
+
+  </div>
+
+  <div class="cards">
+
+    <!-- USDT -->
+
+    <div class="card">
+      <div class="card-top">
+
+        <div class="asset">
+          <div class="icon usdt-icon">₮</div>
+
+          <div>
+            <div class="asset-name">تتر (USDT)</div>
+            <div class="asset-source">Bitpin / Nobitex</div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="price-box">
+        <div class="price" id="usdt-price">...</div>
+        <div class="unit">تومان</div>
+      </div>
+
+      <div class="live-bar">
+        <div class="live-fill"></div>
+      </div>
+    </div>
+
+    <!-- BTC -->
+
+    <div class="card">
+      <div class="card-top">
+
+        <div class="asset">
+          <div class="icon btc-icon">₿</div>
+
+          <div>
+            <div class="asset-name">بیت‌کوین (BTC)</div>
+            <div class="asset-source">Binance Live Stream</div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="price-box">
+        <div class="price" id="btc-price">...</div>
+        <div class="unit">USD</div>
+      </div>
+
+      <div class="live-bar">
+        <div class="live-fill"></div>
+      </div>
+    </div>
+
+    <!-- OIL -->
+
+    <div class="card">
+      <div class="card-top">
+
+        <div class="asset">
+          <div class="icon oil-icon">◼</div>
+
+          <div>
+            <div class="asset-name">نفت برنت</div>
+            <div class="asset-source">Yahoo Finance</div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="price-box">
+        <div class="price" id="oil-price">...</div>
+        <div class="unit">USD / Barrel</div>
+      </div>
+
+      <div class="live-bar">
+        <div class="live-fill"></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+
+// ذخیره قیمت قبلی
+let lastPrices = {
+  usdt:0,
+  btc:0,
+  oil:0
+};
+
+// فرمت عدد
+function num(v,isDecimal=false){
+
+  if(!v || isNaN(v)) return '...';
+
+  return Number(v).toLocaleString('en-US',{
+    minimumFractionDigits:isDecimal?2:0,
+    maximumFractionDigits:isDecimal?2:0
+  });
+}
+
+// افکت تغییر قیمت
+function flashPrice(id,newPrice,oldPrice,isDecimal=false){
+
+  if(!newPrice) return;
+
+  const el = document.getElementById(id + '-price');
+
+  el.classList.remove('error-state');
+
+  if(oldPrice > 0 && newPrice !== oldPrice){
+
+    el.classList.add(
+      newPrice > oldPrice ? 'flash-up' : 'flash-down'
+    );
+
+    setTimeout(()=>{
+      el.classList.remove('flash-up','flash-down');
+    },700);
+
+  }
+
+  el.innerText = num(newPrice,isDecimal);
+
+  lastPrices[id] = newPrice;
+}
+
+// خطا
+function showError(id){
+
+  if(lastPrices[id] === 0){
+
+    const el = document.getElementById(id + '-price');
+
+    el.innerText = 'درحال اتصال...';
+    el.classList.add('error-state');
+
+  }
+
+}
+
+// ضد کش
+const getCacheBuster = () => `_=${Date.now()}`;
+
+// پراکسی
+const proxies = [
+  url => `https://api.allorigins.win/raw?url=${encodeURIComponent(url)}`,
+  url => `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(url)}`,
+  url => `https://corsproxy.io/?${encodeURIComponent(url)}`
+];
+
+// fetch with proxies
+async function fetchWithProxies(targetUrl){
+
+  const finalUrl =
+    targetUrl +
+    (targetUrl.includes('?') ? '&' : '?') +
+    getCacheBuster();
+
+  for(let proxy of proxies){
+
+    try{
+
+      const res = await fetch(proxy(finalUrl),{
+        cache:'no-store'
+      });
+
+      if(res.ok){
+        return await res.json();
+      }
+
+    }catch(e){}
+
+  }
+
+  throw new Error('All proxies failed');
+}
+
+// USDT
+async function fetchUSDT(){
+
+  try{
+
+    const res = await fetch(
+      `https://api.bitpin.ir/v1/mkt/markets/?${getCacheBuster()}`,
+      { cache:"no-store" }
+    );
+
+    const data = await res.json();
+
+    let price =
+      Number(
+        data.results.find(m => m.code === 'USDT_IRT').price
+      );
+
+    if(price > 200000) price = price / 10;
+
+    flashPrice(
+      'usdt',
+      Math.round(price),
+      lastPrices.usdt
+    );
+
+  }catch(e){
+
+    try{
+
+      const res = await fetch(
+        `https://api.nobitex.ir/v2/orderbook/USDTIRT?${getCacheBuster()}`,
+        { cache:"no-store" }
+      );
+
+      const data = await res.json();
+
+      let price = Number(data.lastTradePrice);
+
+      if(price > 200000) price = price / 10;
+
+      flashPrice(
+        'usdt',
+        Math.round(price),
+        lastPrices.usdt
+      );
+
+    }catch(err){
+      showError('usdt');
+    }
+
+  }
+
+}
+
+// OIL
+async function fetchOil(){
+
+  try{
+
+    const data = await fetchWithProxies(
+      'https://query1.finance.yahoo.com/v8/finance/chart/BZ=F'
+    );
+
+    const price =
+      data.chart.result[0].meta.regularMarketPrice;
+
+    flashPrice(
+      'oil',
+      price,
+      lastPrices.oil,
+      true
+    );
+
+  }catch(e){
+    showError('oil');
+  }
+
+}
+
+// BTC
+function connectBTC(){
+
+  const ws = new WebSocket(
+    'wss://stream.binance.com:9443/ws/btcusdt@trade'
+  );
+
+  ws.onmessage = (e)=>{
+
+    const price = Math.round(
+      Number(JSON.parse(e.data).p)
+    );
+
+    flashPrice(
+      'btc',
+      price,
+      lastPrices.btc
+    );
+
+  };
+
+  ws.onerror = ()=>{
+
+    setInterval(async()=>{
+
+      try{
+
+        const res = await fetch(
+          `https://api.binance.com/api/v3/ticker/price?symbol=BTCUSDT&${getCacheBuster()}`
+        );
+
+        const data = await res.json();
+
+        flashPrice(
+          'btc',
+          Math.round(Number(data.price)),
+          lastPrices.btc
+        );
+
+      }catch(err){}
+
+    },3000);
+
+  };
+
+}
+
+// sync
+function syncAll(){
+
+  fetchUSDT();
+  fetchOil();
+
+}
+
+// start
+connectBTC();
+syncAll();
+
+setInterval(syncAll,3000);
+
+</script>
+
+</body>
+</html>
